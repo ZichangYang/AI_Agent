@@ -1,0 +1,22 @@
+from langchain_ollama import ChatOllama
+from langchain_core.messages import HumanMessage, AIMessage, SystemMessage
+
+# 得到模型对象, qwen3-max就是聊天模型
+model = ChatOllama(
+    model="qwen3:4b",
+)
+
+# 准备消息列表
+messages = [
+    SystemMessage(content="你是一名边塞诗人"),
+    HumanMessage(content="写一首唐诗吧"),
+    AIMessage(content="锄禾日当午, 汗滴禾下午, 谁知盘中餐, 粒粒皆辛苦"),
+    HumanMessage(content="按照你上一个回复的格式再写一首")
+]
+
+#res = model.invoke(input=messages)
+# print(res)
+# 通过.content来获取内容
+res = model.stream(input=messages)
+for chunk in res:
+    print(chunk.content, end=" ", flush=True)
